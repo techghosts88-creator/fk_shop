@@ -18,3 +18,12 @@ Contacts : commandes +225 07 67 67 77 80 ; catalogue https://wa.me/c/22542808295
 
 ### Photos produits FK SHOP
 Les photos fournies par la boutique sont stockées dans `assets/products/` et affichées dans la section « Découvrez nos articles ». Les prix ne sont pas affichés tant qu’ils ne sont pas confirmés.
+
+
+## Version 8 — Hero Carousel Luxury + Modern
+
+- Remplacement de l'objet 3D générique du Hero par un carrousel de produits utilisant les photos réelles de `assets/products/`.
+- Navigation par flèches et indicateurs, défilement automatique toutes les 5 secondes, pause au survol/focus.
+- Catégories visuelles avec raccourcis vers la boutique et filtres disponibles.
+- Barre de réassurance et mise en page responsive.
+- Le visualiseur produit 360° de la fiche produit et les scripts d'administration/Supabase restent en place.
