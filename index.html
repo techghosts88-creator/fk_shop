@@ -82,6 +82,106 @@ footer{background:#101010;color:#eee;padding:35px 22px}.footer-inner{max-width:1
 @media(max-width:760px){.hero-inner{display:flex;flex-direction:column;align-items:stretch;padding:30px 18px 26px;gap:22px}.hero-copy .logo-hero{width:58px;height:58px;margin-bottom:13px}.hero-copy h1{font-size:clamp(42px,11vw,58px);margin:13px 0}.hero-copy p{font-size:14px}.hero-ctas{gap:8px;margin-top:18px}.hero-ctas .primary,.hero-ctas .outline{font-size:10px;padding:12px 14px}.hero-showcase{padding:0 2px}.showcase-card{flex-basis:calc((100% - 14px)/2)}.showcase-photo{height:190px}.showcase-name{font-size:14px}.hero-categories{grid-template-columns:repeat(5,145px);overflow-x:auto;padding:2px 1px 8px;scroll-snap-type:x mandatory}.hero-category{min-height:82px;scroll-snap-align:start}.hero-trust-inner{grid-template-columns:repeat(2,1fr)}.hero-trust-item{font-size:11px;padding:12px 6px;gap:7px}.hero-trust-item:nth-child(3){border-left:0;border-top:1px solid #b9a98f}.hero-trust-item:nth-child(4){border-top:1px solid #b9a98f}}
 @media(max-width:390px){.showcase-card{flex-basis:84%}.showcase-photo{height:220px}.hero-ctas{flex-direction:column;align-items:stretch}.hero-ctas .outline{margin:0}}
 
+
+/* FK SHOP v9 — closer match to the approved panoramic carousel reference */
+.topbar{
+  background:linear-gradient(90deg,#d7ad4e,#f0d27a,#c79a39);
+  color:#17120a;font-weight:800;letter-spacing:.14em;padding:8px 14px;
+}
+header{background:#101010;border-bottom:1px solid rgba(201,164,92,.35)}
+.nav{max-width:1500px;padding:13px 28px}
+.brand .logo{width:52px;height:52px}
+.hero{
+  min-height:unset;
+  background:
+    radial-gradient(ellipse at 72% 48%,rgba(104,75,25,.30),transparent 42%),
+    linear-gradient(105deg,#050505 0%,#0b0906 55%,#1b1408 100%);
+}
+.hero-inner{
+  max-width:1500px;
+  grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr);
+  gap:34px;
+  padding:34px 28px 24px;
+  align-items:center;
+}
+.hero-copy .logo-hero{display:none}
+.hero-copy .eyebrow{font-size:10px;letter-spacing:.24em}
+.hero-copy h1{font-size:clamp(48px,5vw,76px);line-height:.98;margin:14px 0 16px}
+.hero-copy p{font-size:14px;max-width:440px;line-height:1.65}
+.hero-ctas{margin-top:20px}
+.hero-ctas .primary{background:linear-gradient(110deg,#f2d276,#c89b3e);color:#17120a}
+.hero-showcase{padding:8px 8px 0;min-width:0}
+.hero-showcase:before{
+  inset:2% 7% 13%;border-radius:50%;
+  border-color:rgba(224,183,94,.18);
+}
+.showcase-topline{margin:0 4px 10px}
+.showcase-kicker{font-size:10px;letter-spacing:.2em}
+.showcase-window{
+  overflow:hidden;
+  padding:0 2px 10px;
+  background:linear-gradient(180deg,transparent 0%,rgba(191,145,58,.045) 78%,rgba(201,164,92,.16) 79%,rgba(201,164,92,.02) 84%,transparent 100%);
+  border-bottom:1px solid rgba(213,173,91,.35);
+}
+.showcase-track{gap:8px;align-items:stretch}
+.showcase-card{
+  flex:0 0 calc((100% - 32px)/5);
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  overflow:visible;text-align:center;
+}
+.showcase-photo{
+  height:clamp(205px,22vw,290px);
+  padding:4px 3px 10px;
+  background:transparent;
+  display:flex;align-items:center;justify-content:center;
+}
+.showcase-photo img{
+  width:100%;height:100%;object-fit:contain;border-radius:4px;
+  filter:drop-shadow(0 16px 13px rgba(0,0,0,.65));
+  transition:transform .35s ease,filter .35s ease;
+}
+.showcase-card:hover .showcase-photo img{transform:translateY(-7px) scale(1.04);filter:drop-shadow(0 20px 18px rgba(0,0,0,.75))}
+.showcase-name{font:15px Georgia,serif;padding:0 3px 4px;color:#f8f1e3}
+.showcase-type{font-size:9px;padding-bottom:7px;letter-spacing:.16em}
+.showcase-dots{margin:7px 0 0}
+.hero-categories{gap:9px;margin-top:13px}
+.hero-category{
+  min-height:65px;border-radius:9px;
+  justify-content:flex-start;padding:8px 9px;
+}
+.hero-category img{opacity:.55}
+.hero-category span{font-size:11px}
+.hero-trust{background:#f6eee1;padding:0 28px 12px}
+.hero-trust-inner{max-width:1444px;border-radius:0 0 16px 16px}
+.hero-trust-item{padding:13px 8px;font-size:12px}
+@media(max-width:1050px){
+ .hero-inner{grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:18px;padding:30px 22px 22px}
+ .showcase-card{flex-basis:calc((100% - 16px)/3)}
+ .showcase-photo{height:230px}
+ .hero-category{min-height:58px;padding:7px 5px}
+ .hero-category span{font-size:10px}
+}
+@media(max-width:760px){
+ .hero-inner{display:flex;flex-direction:column;align-items:stretch;padding:28px 18px 22px;gap:22px}
+ .hero-copy .logo-hero{display:none}
+ .hero-copy h1{font-size:clamp(43px,10vw,58px)}
+ .hero-showcase{padding:0}
+ .showcase-card{flex-basis:calc((100% - 10px)/2)}
+ .showcase-photo{height:230px}
+ .hero-categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .hero-category{min-height:62px;padding:5px 3px}
+ .hero-category span{font-size:9px;text-align:center}
+ .hero-trust{padding:0 12px 12px}
+ .hero-trust-inner{grid-template-columns:repeat(2,1fr)}
+ .hero-trust-item{font-size:10px;padding:10px 5px}
+ .hero-trust-item:nth-child(3){border-left:0}
+}
+@media(max-width:430px){
+ .showcase-photo{height:190px}
+ .hero-categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero-category{min-height:58px}
+}
+
 </style>
 <style>
 /* FK SHOP — Luxury + Modern refresh */
@@ -229,7 +329,6 @@ footer{background:#050505;border-top:1px solid rgba(201,157,67,.25)}
 <section class="hero" id="accueil">
 <div class="hero-inner">
   <div class="hero-copy">
-    <img alt="Logo FK SHOP" class="logo logo-hero" src="logo.jpg"/>
     <div class="eyebrow">Bienvenue chez FK SHOP</div>
     <h1>L’élégance<br/><span>au quotidien.</span></h1>
     <p>Parfums, gourdes, soins et accessoires soigneusement sélectionnés pour vous faire plaisir. Découvrez vos essentiels et commandez en quelques clics.</p>
@@ -401,7 +500,7 @@ if(window.THREE)try{
  const track=document.getElementById('heroProductTrack'),dots=document.getElementById('heroCarouselDots');
  if(!track||!dots)return;
  const cards=[...track.children];let page=0,timer=null;
- const perPage=()=>window.matchMedia('(max-width:760px)').matches?2:window.matchMedia('(max-width:1050px)').matches?3:4;
+ const perPage=()=>window.matchMedia('(max-width:760px)').matches?2:window.matchMedia('(max-width:1050px)').matches?3:5;
  const pages=()=>Math.max(1,Math.ceil(cards.length/perPage()));
  function render(){
    const count=perPage(),max=pages();page=(page+max)%max;
