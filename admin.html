@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>FK Shop | Administration</title>
+<style>body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}main{max-width:640px;margin:auto;padding:20px}h1,h2{font-family:Georgia,serif;color:#e3c783}input,select,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #555;background:#191919;color:#fff}button{background:#c9a45c;color:#111;font-weight:bold;cursor:pointer}.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #333;padding:10px 0}.row img{width:60px;height:60px;object-fit:cover}.row span{flex:1}.row button{width:auto}[hidden]{display:none}</style></head><body><main>
+<h1>FK Shop — Administration</h1><p id="msg" role="status"></p>
+<form id="login" hidden><input id="email" type="email" placeholder="E-mail" required><input id="pass" type="password" placeholder="Mot de passe" required><button>Se connecter</button></form>
+<section id="panel" hidden><h2 id="title">Ajouter un article</h2>
+<form id="form"><input id="name" placeholder="Nom" required><select id="category"><option>Parfums</option><option>Gourdes</option><option>Divers</option></select><input id="price" type="number" min="0" step="1" placeholder="Prix en FCFA" required><textarea id="description" rows="3" placeholder="Description"></textarea><input id="photo" type="file" accept="image/*"><button id="save">Enregistrer</button><button type="button" id="cancel">Vider le formulaire</button></form>
+<h2>Articles en ligne</h2><div id="list"></div><button id="logout">Se déconnecter</button></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,C=window.FK_CONFIG;
+let db,items=[],editing=null;
+function reset(){editing=null;$('form').reset();$('title').textContent='Ajouter un article'}
+async function show(){
+ const {data:{session}}=await db.auth.getSession();
+ let ok=false;
+ if(session){const {data}=await db.from('admins').select('user_id').eq('user_id',session.user.id);ok=!!(data&&data.length);if(!ok){say('Ce compte n’est pas administrateur.');await db.auth.signOut()}}
+ $('login').hidden=ok;$('panel').hidden=!ok;if(ok)load()}
+async function load(){
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+ if(error)return say(error.message);
+ items=data;$('list').textContent='';
+ data.forEach(p=>{const d=document.createElement('div');d.className='row';
+  const img=new Image();img.src=p.image_url;img.alt='';
+  const s=document.createElement('span');s.textContent=p.name+' — '+p.price+' FCFA';
+  const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+  d.append(img,s,btn('Modifier',()=>{editing=p;['name','category','price','description'].forEach(k=>$(k).value=p[k]);$('title').textContent='Modifier l’article';scrollTo(0,0)}),btn('Supprimer',()=>remove(p)));
+  $('list').append(d)})}
+const fileName=u=>u.split('/').pop();
+async function remove(p){
+ if(!confirm('Supprimer « '+p.name+' » ?'))return;
+ const {error}=await db.from('products').delete().eq('id',p.id);
+ if(error)return say(error.message);
+ await db.storage.from('produits').remove([fileName(p.image_url)]);say('Article supprimé.');reset();load()}
+async function upload(file){
+ const bmp=await createImageBitmap(file),k=Math.min(1,1200/Math.max(bmp.width,bmp.height));
+ const c=document.createElement('canvas');c.width=bmp.width*k;c.height=bmp.height*k;
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),path=crypto.randomUUID()+'.jpg';
+ const {error}=await db.storage.from('produits').upload(path,blob,{contentType:'image/jpeg'});
+ if(error)throw error;
+ return db.storage.from('produits').getPublicUrl(path).data.publicUrl}
+$('form').onsubmit=async e=>{e.preventDefault();const file=$('photo').files[0];
+ if(!editing&&!file)return say('Choisissez une photo.');
+ $('save').disabled=true;say('Enregistrement…');
+ try{const row={name:$('name').value.trim(),category:$('category').value,price:Number($('price').value),description:$('description').value.trim()};
+  if(file)row.image_url=await upload(file);
+  const {error}=await (editing?db.from('products').update(row).eq('id',editing.id):db.from('products').insert(row));
+  if(error)throw error;
+  if(editing&&file)await db.storage.from('produits').remove([fileName(editing.image_url)]);
+  say('Article enregistré.');reset();load()}catch(err){say('Erreur : '+err.message)}
+ $('save').disabled=false};
+$('cancel').onclick=reset;
+$('logout').onclick=async()=>{await db.auth.signOut();say('');show()};
+$('login').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('pass').value});say(error?'Connexion refusée : '+error.message:'');show()};
+if(C.url&&C.key&&window.supabase){db=supabase.createClient(C.url,C.key);show()}else say('Configurez d’abord config.js (voir README).');
+</script></body></html>
