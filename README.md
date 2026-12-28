@@ -14,3 +14,7 @@ Sans configuration, la boutique affiche les articles de démonstration.
 
 Commande et paiement : la commande part sur WhatsApp ; pas de paiement en ligne.
 Contacts : commandes +225 07 67 67 77 80 ; catalogue https://wa.me/c/22542808295
+
+
+### Photos produits FK SHOP
+Les photos fournies par la boutique sont stockées dans `assets/products/` et affichées dans la section « Découvrez nos articles ». Les prix ne sont pas affichés tant qu’ils ne sont pas confirmés.
