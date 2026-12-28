@@ -1,0 +1,15 @@
+FK SHOP — Déploiement Render (site statique)
+
+1. Téléverser le CONTENU de ce dossier dans la racine du dépôt GitHub.
+2. Ne pas téléverser le dossier .git local.
+3. Sur Render, créer un service Static Site et connecter le dépôt GitHub.
+4. Build Command : laisser vide.
+5. Publish Directory : .
+6. Avant la mise en production, renseigner config.js avec l'URL du projet Supabase et la clé publique anon/publishable.
+7. Vérifier dans Supabase les politiques RLS, les droits d'administration et les règles de stockage.
+8. Tester la page, le catalogue WhatsApp, le panier, la commande WhatsApp, la connexion admin et les opérations CRUD.
+
+Important :
+- Ne jamais mettre une clé service_role, un mot de passe ou un secret privé dans config.js.
+- Les images des catégories utilisent des photos distantes hébergées sur Unsplash. Les photos des produits proviennent de la base/du stockage configuré.
+- Le panneau admin (admin.html), le schéma SQL (schema.sql), les fonctions JavaScript, Supabase et la visionneuse 360° ont été conservés.
